@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineMatch – Movie Recommendation System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"/>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-logo">CINE<span>MATCH</span></div>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li><a href="#movies">Movies</a></li>
+      <li><a href="#mood">By Mood</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-outline" onclick="openWatchlist()">My Watchlist</button>
+      <button class="btn-primary">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-tagline">🎬 Your personal film guide</p>
+      <h1 class="hero-title">Find Your<br/><span>Next Watch</span></h1>
+      <p class="hero-subtitle">Discover movies tailored to your taste — search by title, genre, mood, or let us surprise you.</p>
+
+      <div class="search-bar">
+        <input class="search-input" type="text" id="searchInput" placeholder="Search movies, actors, genres…"/>
+        <button class="search-btn" onclick="handleSearch()">🔍 Search</button>
+      </div>
+
+      <div class="genre-bar" id="genreBar"></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED SPOTLIGHT ===== -->
+  <section class="featured-section">
+    <h2 class="section-heading">Spotlight Pick</h2>
+    <div class="featured-card">
+      <div class="featured-poster" style="background:#0d1525; color:#7aadea;">INTER<br/>STELLAR</div>
+      <div>
+        <span class="featured-badge">TRENDING NOW</span>
+        <h3 class="featured-title">Interstellar</h3>
+        <div class="featured-tags">
+          <span class="tag">Sci-Fi</span>
+          <span class="tag">2014</span>
+          <span class="tag">Christopher Nolan</span>
+          <span class="tag gold">★ 8.7</span>
+        </div>
+        <p class="featured-desc">A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival. A breathtaking journey through time, gravity, and love.</p>
+        <div class="featured-actions">
+          <button class="btn-primary" onclick="openModal(0)">View Details</button>
+          <button class="btn-outline" onclick="addToWatchlist(0)">+ Watchlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MOOD SECTION ===== -->
+  <section class="mood-section" id="mood">
+    <h2 class="section-heading">Browse by Mood</h2>
+    <div class="mood-grid" id="moodGrid"></div>
+  </section>
+
+  <!-- ===== MOVIES GRID ===== -->
+  <section class="movies-section" id="movies">
+    <div class="section-controls">
+      <h2 class="section-heading" style="margin-bottom:0; flex:1;">Recommended for You</h2>
+      <select class="sort-select" id="sortSelect" onchange="sortMovies()">
+        <option value="default">Sort: Default</option>
+        <option value="rating">Sort: Rating</option>
+        <option value="year">Sort: Year</option>
+        <option value="title">Sort: Title</option>
+      </select>
+    </div>
+    <div class="movies-grid" id="moviesGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="empty-icon">🎬</div>
+      <p>No movies found. Try a different search or genre.</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-logo">CINE<span>MATCH</span></div>
+    <p class="footer-text">College Project — Movie Recommendation System</p>
+    <p class="footer-text">Built with Flask · HTML · CSS · JavaScript</p>
+  </footer>
+
+  <!-- ===== WATCHLIST FAB ===== -->
+  <button class="watchlist-fab" onclick="openWatchlist()">
+    🎞 Watchlist <span class="watchlist-count" id="wlCount">0</span>
+  </button>
+
+  <!-- ===== MOVIE DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="movieModal" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== WATCHLIST MODAL ===== -->
+  <div class="modal-overlay" id="watchlistModal" onclick="closeWLModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="document.getElementById('watchlistModal').classList.remove('open')">✕</button>
+      <h3 class="modal-title" style="font-size:22px; margin-bottom:1rem;">My Watchlist</h3>
+      <div id="watchlistBody"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
